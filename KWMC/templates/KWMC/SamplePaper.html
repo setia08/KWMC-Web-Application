@@ -1,0 +1,28 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+    button{
+        margin: 10px;
+    }
+    div{
+        display: flex;
+        justify-content: center;
+    }
+    @media (max-width: 890px) {
+        div{
+            display:  grid;
+        }
+
+    }
+    a{
+        color: aliceblue;
+    }
+</style>
+<h1><center>Sample Papers</center></h1>
+
+<div >
+<button type="button" class="btn btn-warning"><a href="{% url 'Sample_Paper_Class_11'  %}">Class 11 </a></button>
+<button type="button" class="btn btn-warning"><a href="{% url 'Sample_Paper_Class_12'  %}">Class 12 </a></button>
+</div>
+{% endblock %}

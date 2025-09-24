@@ -1,0 +1,35 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<style>
+        .span1{
+		font-size: 25px;
+		font-family: cursive;
+		color: rgb(255, 0, 0);
+		animation: blink 1s linear infinite;
+	}
+@keyframes blink{
+0%{opacity: 0;}
+50%{opacity: .5;}
+100%{opacity: 1;}
+}
+</style>
+<script>
+        console.log({is_visible})
+</script>
+<span class="span1"><center><b>{{Message}}</b></center></span>
+<h1>{{Batch}}</h1>
+<h1> <b><span style="color: rgb(0, 106, 255);">Marks Secured:</span> {{Score}}</b></h1> 
+{% if is_visible %}
+{% for image_list,cleaned_string in zipped_lists %}
+<h3>Ques</h3>
+<div style="display: grid;">
+        <img src="{{ image_list.url }}" alt="Image" width="100%" height="auto" !important>
+       <div style="text-align: center;padding: 10px;font-size: larger;border: 1px solid #000000;color: #d17716violet;"><b> {{cleaned_string}}</b></div>
+</div>
+<br><br>
+        {% endfor %}
+{% else %}
+        <h1>Hidden Data</h1>
+        <p>This data is hidden and will be visible after {{end_time}}.</p>
+    {% endif %}
+{% endblock %}

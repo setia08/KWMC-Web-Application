@@ -1,0 +1,37 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<style>
+    a{
+        color:#d2800c;
+    }
+    button{
+        border: #000000 2px solid !important;
+    }
+</style>
+<center>
+<div style="display: grid;justify-items: center;" class="batches">
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='SN12' %}">SN12</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='SN11' %}">SN11</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='SV11' %}">SV11</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='SV12' %}">SV12</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='EXT23' %}">EXT23</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='ENQ' %}">ENQ</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='FREE' %}">FREE</a>
+    </button>
+    <button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch='11TRIAL' %}">11TRIAL</a>
+    </button>
+</div>
+
+</center>
+{% for batch in batches %}
+<button type="button" class="btn btn-outline-primary"><a href="{% url 'batch1' batch %}">{{batch}}</a>
+</button><br>
+{% endfor %}
+{{message}}
+{% endblock %}

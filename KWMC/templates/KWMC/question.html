@@ -1,0 +1,41 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<style>
+    form{
+        color: #d17716;
+    }
+    .input{
+        display: flex;
+        justify-content: center;
+    }
+    form input{
+        margin: 10px !important;
+    }
+</style>
+<h1><center> Add Question</h1></center>
+<div class="add_Questions" >
+<form action="{% url 'numberofQuestions' %}" method="post" style="width: 320px;height: auto;" class="addform">
+    {% csrf_token %}
+    <div>
+        <div>Number of Question:</div>
+        <div class="input"><input type="text" name="Question"></div>
+    </div>
+    <div>
+        <div>Batch Code:</div>
+        <div  class="input">    <input type="text" name="Batch">
+        </div>
+    </div>
+    <div>
+        <div>Title:</div>
+        <div class="input"><input type="text" name="Title"></div>
+    </div>
+    <div>
+        <div>Duration:</div>
+        <div class="input"><input type="text" name="Duration"></div>
+    </div>
+
+
+    <center><button type="submit" class="btn btn-primary">Add Question</button></center>
+</form>
+</div>
+{% endblock %}

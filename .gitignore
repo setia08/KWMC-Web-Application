@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Virtual env
+env/
+venv/
+ENV/
+
+# Secrets
+*.env
+__pycache__/
+*.pyc

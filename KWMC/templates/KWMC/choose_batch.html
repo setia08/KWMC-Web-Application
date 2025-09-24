@@ -1,0 +1,26 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+.form_batch{
+    padding: 20px;
+
+}
+</style>
+<center>
+    <h2>Choose Batch</h2>
+<div class="form_batch">
+    <form method="post" action="{% url 'User_test' %}">
+        {% csrf_token %}
+        <label for="batch_id">Select Batch:</label>
+        <select name="batch_id" id="batch_id">
+            {% for batch in batches %}
+                <option value="{{ batch.id }}">{{ batch}}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <input type="submit" value="Submit">
+    </form>
+</div>
+</center>
+    {% endblock %}

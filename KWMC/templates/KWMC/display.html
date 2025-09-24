@@ -1,0 +1,36 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+    button a{
+        color: #ffffff;
+        margin:10px ;
+        margin-top: 10px;
+    }
+    button a:hover{
+        color: yellow;
+    }
+</style>
+<center>
+<h1>Tests</h1>
+<h6>Batch: {{batch}}</h6>
+</center>
+{% if batch %}
+{% for i in test %}
+<ul><a href="{% url 'startTest' i batch i.duration %}"> <span style="color: rgb(0, 0, 0);">Test {{forloop.counter}}:</span> <h4><b>{{i}}</b></h4> </a>
+    {% if super_test %} 
+    <button type="button" style="margin:10px ;" class="btn btn-success"><a href="{% url 'make_answer_visible' i %}"> Visible Answer</a></button>
+    <button type="button" style="margin:10px ;" class="btn btn-danger"><a href="{% url 'make_answer_invisible' i %}"> Disable_Answer</a>
+    </button>
+    <button type="button" style="margin:10px ;"  class="btn btn-primary"><a href="{% url 'allow_request' i %}">Allow Submit</a>
+    </button>
+    <button type="button" style="margin:10px ;"  class="btn btn-secondary">    <a href="{% url 'block_request' i %}">Disable Submit</a>
+    </button>
+    <button type="button" style="margin:10px ;"  class="btn btn-warning">    <a href="{% url 'view_students' i batch %}">Student Details</a>
+    </button>
+    {% endif %}</ul>
+{% endfor %}
+{% else %}
+<h1>Account under approval</h1>
+{% endif %}
+{% endblock %}

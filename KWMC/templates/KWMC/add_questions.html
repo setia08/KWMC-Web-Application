@@ -1,0 +1,37 @@
+{% if success_message %}
+    <p>{{ success_message }}</p>
+    <p>Batch: {{ batch }}</p>
+    <ul>
+        {% for question in questions %}
+        <form action="" method="post">
+            {% csrf_token %}
+            <label for="question_{{ i }}">Question {{ question }}:</label>
+            <input type="text" name="question_{{ i }}" id="question_{{ i }}" required><br>
+            <select name="answer_{{i}}" id="answer_{{i}}">
+                <option value="a">a</option>
+                <option value="b">b</option>
+                <option value="c">c</option>
+                <option value="d">d</option>
+            </select>
+        </form>
+        <li>{{ question }}</li>
+        {% endfor %}
+    <button type="submit">Submit</button>
+    </ul>
+{% else %}
+    <form method="post">
+        {% csrf_token %}
+        <label for="num_questions">Number of questions:</label>
+        <input type="number" name="num_questions" id="num_questions" required><br>
+
+        <label for="batch">Batch:</label>
+        <input type="text" name="batch" id="batch" required><br>
+
+        {% for i in num_questions %}
+            <label for="question_{{ i }}">Question {{ i }}:</label>
+            <input type="text" name="question_{{ i }}" id="question_{{ i }}" required><br>
+        {% endfor %}
+
+        <input type="submit" value="Add questions">
+    </form>
+{% endif %}

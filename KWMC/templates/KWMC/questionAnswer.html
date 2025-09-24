@@ -1,0 +1,16 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<h1>Test</h1>
+<br>
+{% for i in test_name %}
+{{i.number}}
+Ques number{{forloop.counter}}:{{i.Answer}}
+<select name="" id="">
+    <option value="a">a</option>
+    <option value="b">b</option>
+    <option value="c">c</option>
+    <option value="d">d</option>
+</select> <br>
+{% endfor %}
+<button type="submit">Submit Answer</button>
+{% endblock %}

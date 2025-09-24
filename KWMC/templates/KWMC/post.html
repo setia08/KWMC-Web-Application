@@ -1,0 +1,34 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<style>
+    form{
+        color: #fff !important;
+    }
+ 
+    input::placeholder{
+        color: #ffffff !important;
+        padding: 5px;
+    }
+    input{
+        background-color: transparent;
+        border-radius: 10px;
+        border: 2px solid #fff;
+    }
+    form input{
+        margin: 5px;
+    }
+</style>
+<h1><center>New Post</h1></center>
+<div class="form_row">
+    <form action="{% url 'new_post' %}" method="post" class="form">
+            {% csrf_token %}
+            <h1>Title:-</h1>
+            <input type="text" name="Title" placeholder="Title">
+            <h3>Description:-</h3>
+            <input type="text" name="description" placeholder="Description">
+            <h5>Batch:-</h5>
+            <input type="text" name="Batch" placeholder="Batch">
+            <center><button type="submit" class="btn btn-warning" style="margin-top:10px ;">Add Post</button></center>
+    </form>
+</div>
+{% endblock %}

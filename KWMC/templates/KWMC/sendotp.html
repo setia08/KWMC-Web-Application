@@ -1,0 +1,24 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+    input::placeholder{
+        color: rgba(0, 0, 0, 0.396);
+    }
+    .verify_form{
+        margin: 20px !important;
+    }
+    form{
+        height: auto !important;
+    }
+</style>
+<center>
+    <h2>Verify OTP</h2>
+    <form method="post" action="{% url 'verify_otp' username %}">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="Enter OTP"><br>
+        <button type="submit" class="btn btn-primary" class="verify_form" style="margin-top:30px ;">Verify</button>
+    </form>
+</center>
+{{message}}
+{% endblock %}

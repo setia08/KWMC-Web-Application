@@ -1,0 +1,27 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+  input::placeholder{
+    color: #d17716 !important;
+  }
+</style>
+<center>
+    <div class="Register_form">
+      <h2>Register</h2>
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <input type="password" name="confirmpassword" placeholder="Password">
+        <input type="email" name="email" placeholder="Email">
+        <input type="text" name="phone_number" placeholder="Phone Number">
+        <h6>To get access of free resources use code <span style="color: #d17716;"> "FREE" </span>& For CUET practice course <span style="color: #d17716;">"CUET"</span></h6>
+  <input type="text" name="Batch" placeholder="Batch Code" value="FREE">
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+  </div>
+</center>
+{{message}}
+
+{% endblock %}

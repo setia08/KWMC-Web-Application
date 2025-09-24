@@ -1,0 +1,15 @@
+{% extends 'KWMC/layout.html' %}
+{% block body %}
+{% for pay in payment %}
+<center>
+    {% if pay.Payment_status %}
+<div style="display: flex;width: 50vw;justify-content: center;align-items: center">
+<h4>{{pay.User_id}}:</h4> <strong style="color: green;">{{pay.Payment_status}}</strong>
+</div></center>
+{% else %}
+<div style="display: flex;width: 50vw;justify-content: center;align-items: center">
+    <h4>{{pay.User_id}}:</h4> <strong style="color: rgb(128, 0, 0);">{{pay.Payment_status}}</strong>
+    </div></center>
+{% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+    h3{
+        color: #d17716 !important;
+    }
+</style>
+<center>
+<h1>Posts</h1>
+</center>
+{% if user.is_authenticated %}
+    {% for i in post %}
+    <div style="padding: 20px;">
+    <div style="display: inline-flex;align-items: center;">
+    <h5>Title:-</h5> 
+    <h3>{{i.title}}</h3>
+</div>
+<div>
+    <h6>Description:-</h6>
+        <p>{{i.description}} </p>
+    </div>
+    <hr style="width: 90%;">
+</div>
+            {% endfor %}
+{% else %}
+<h1>You are not approved!</h1>
+{% endif %}
+
+{% endblock %}

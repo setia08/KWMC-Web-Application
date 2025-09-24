@@ -1,0 +1,28 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+
+</style>
+<center>
+    <h2 style="color: #d17716;">Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div>
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="username">
+      </div>
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password">
+      </div>
+      <button type="submit" class="btn btn-warning" style="color: azure !important;font-weight: bolder;">Login</button>
+    </form>
+  <div>
+    Don't have an Account?<a href="{% url 'register' %}"> Register Now</a>
+  </div>
+ <b style="color: red;"> {{error}}</b>
+</center>
+
+
+{% endblock %}

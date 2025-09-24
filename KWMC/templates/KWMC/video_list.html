@@ -1,0 +1,15 @@
+<!-- video_list.html -->
+{% load embed_video_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vimeo Video List</title>
+</head>
+<body>
+    <h1>Vimeo Video List</h1>
+    {% for video in videos %}
+        <h2>{{ video.title }}</h2>
+        {% video video.video 'small'  %}
+        {% endfor %}
+</body>
+</html>

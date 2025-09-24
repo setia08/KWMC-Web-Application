@@ -1,0 +1,12 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+
+<br>
+
+{% for file_name in file_list %}
+
+    <img src="/media/Chapter_Images/{{folder_path}}/{{ file_name }}" alt="{{ file_name }}">
+    {% endfor %}
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<style>
+    option,select{
+        color: #d17716;
+    }
+</style>
+<center><h1>Add Question</h1></center>
+
+<form action="{% url 'getQuestion' int_number batch Title Duration %}" enctype="multipart/form-data" method="post">
+    {% for num in number %}
+    {% csrf_token %}
+    <div style="display: flex;justify-content: center;padding: 5px;margin: 5px;">
+        <b>Question{{num}}: </b><br>
+        <input type="file" name="question{{num}}"  id="" accept="image/png, image/gif, image/jpeg">
+        <!-- <input type="file" name="image" id="" accept="image/png, image/gif, image/jpeg"> -->
+        <select name="answer_{{num}}" id="">
+            <option value="a">a</option>
+            <option value="b">b</option>
+            <option value="c">c</option>
+            <option value="d">d</option>
+        </select>
+    </div>
+        <!-- <input type="text" name="answer_{{num}}"> -->
+    {% endfor %}
+    <br><br>
+    <div class="center_time">
+    <div>
+        <div>Start Time:</div>
+        <div class="input"><input type="datetime-local" name="start_time"></div>
+    </div>
+    <div>
+        <div>End Time:</div>
+        <div class="input"><input type="datetime-local" name="end_time"></div>
+    </div>
+    </div>
+    <br>
+    <center><button type="submit" class="btn btn-primary">Submit</button></center>
+</form>
+{% endblock %}

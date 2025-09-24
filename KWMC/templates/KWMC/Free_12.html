@@ -1,0 +1,24 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<style>
+    @media (max-width:650px) {
+        .videos{
+        width: 90%;
+        height: auto;
+    }    
+    }
+</style>
+{% if user.is_authenticated %}
+<h1>Free Class 11</h1>
+{% else %}
+<div>
+    <center><h1>Free Resource for Class 12<sup>th</sup></h1></center>
+</div>
+<div >
+    <center>
+    <iframe class="videos" width="560" height="315" src="https://www.youtube.com/embed/2z6ujc_p7RI?start=11" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</center>
+<center><h1>Please <a href="{% url 'login_view' %}">Login</a> to get access to all these data</h1></center>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KWMC</title> 
+    <link href="/website/css/uicons-outline-rounded.css"rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">  
+<link rel="stylesheet" type="text/css" href="/media/style.css">
+<script src="https://kit.fontawesome.com/1449099d0d.js" crossorigin="anonymous"></script>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+<link rel="icon" type="image/x-icon" href="/media/Page_images/Logo_KWMC.jpg">
+</head>
+<body>
+  {% load static %}
+  {% if user.is_authenticated %}
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" >
+        <a class="navbar-brand" href="{% url 'index' %}">
+          <img src="/media/Page_images/Logo_KWMC.jpg" width="120" height="60" alt="" class=""></a>
+           <a class="navbar-brand" href="#" style="color: #d17716;"><b>{{user.username}}</b></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    
+      
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ml-auto" style="color: #d17716;">
+            <li class="nav-item active">
+              <a class="nav-link" href="{% url 'index' %}" style="color: #d17716;">Home <span class="sr-only">(current)</span></a>
+            </li>
+            {% if user.is_superuser %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'super_user' %}" style="color: #d17716;">Super User</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'new_post' %}" style="color: #d17716;">Add Post</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'numberofQuestions' %}" style="color: #d17716;">Add Question</a>
+            </li>
+              {% endif %}
+            {% if user.is_authenticated %}
+            <!-- {{CUET_Check}} -->
+            {% if CUET_Check %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'buy_cuet_course' %}" style="color: #d17716;">Course Content</a>
+          </li>
+            {% endif %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'SamplePaper' %}" style="color: #d17716;">Sample Papers</a>
+          </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'User_test' %}" style="color: #d17716;">Test</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'eBooks' %}" style="color: #d17716;">eBooks</a>
+        </li>
+         
+            
+            <li class="nav-item">
+              <a class="nav-link " href="{% url 'view_post' %}" style="color: #d17716;">Posts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link make_button" href="{% url 'logout_view' %}" style="color: #ffffff;">Logout</a>
+        </li>
+            {% else %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'login_view' %}" style="color: #d17716;">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'register' %}"style="color: #d17716;">Register</a>
+            </li>
+           {% endif %}
+            
+          </ul>
+        </div>
+      </nav>
+      {% else %}
+      <nav class="navbar navbar-expand-lg navbar-light bg-light" >
+        <a class="navbar-brand" href="{% url 'index' %}">          
+          <img src="/media/Page_images/Logo_KWMC.jpg" width="120" height="60" alt="" class=""></a>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+    
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="{% url 'index' %}" style="color: #d17716;"><b>Home</b> <span class="sr-only">(current)</span></a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'about' %}" style="color: #d17716;">About</a>
+              </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'books' %}" style="color: #d17716;">Books</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'SamplePaper' %}" style="color: #d17716;">Sample Papers</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'eBooks' %}" style="color: #d17716;">eBooks</a>
+            </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'results' %}" style="color: #d17716;">Results</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login_view' %}" style="color: #d17716;">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact_us' %}" style="color: #d17716;"><span class="button_contact">Contact Us</span></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    
+      {% endif %}
+      <div class="phonenumber">
+        <center><section><h6> <a href="tel:918750875080" class="call">Call us: +91-8750-8750-80</a></h6></section></center>
+    </div>
+    <div class="icons">
+      <a href="https://api.whatsapp.com/send?phone=918750875080" class=""><i class="fa-brands fa-whatsapp wts glow2" style="color: #ffffff; background-color: rgb(80, 202, 80);"></i></a>
+      <a href="tel:918750875080"><i class="fa-sharp fa-solid fa-phone-volume d17716e1 " style="color: #ffffff; background-color: rgb(140, 173, 255);"></i></a>
+    </div>
+    {% block body %}
+
+    {% endblock %}
+
+</body>
+</html>

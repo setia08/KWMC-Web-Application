@@ -1,0 +1,14 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<h1>Students who have not given Tests</h1>
+{% for i in List  %}
+<h6 style="color: rgb(255, 18, 18);">{{i}}</h6>
+{% endfor %}
+<h1>Students who have given Tests</h1>
+<!-- {% for i in test_given_ %}
+<h6 style="color:rgb(32, 210, 32);">{{i}} {{i.score}}</h6>
+{% endfor %} -->
+{% for i in given_test %}
+<h6 style="color:rgb(32, 210, 32);">{{i.user}} {{i.score}}</h6>
+{% endfor %}
+{% endblock %}  

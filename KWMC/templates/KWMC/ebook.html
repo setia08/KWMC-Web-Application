@@ -1,0 +1,21 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+    button{
+        color: rgb(255, 255, 255) !important;
+        
+    }
+</style>
+<center>
+    <br><br>
+<!-- <button type="button" class="btn btn-warning"><a href="{% url 'eBooks11' %}" style="color: rgb(255, 255, 255);"><b>Class 11 Objective</b></a></button> -->
+<br><br>
+<button type="button" class="btn btn-warning"><a href="{% url 'Sample_Paper_Class_11' %}" style="color: rgb(255, 255, 255);"><b>Class 11 Subjective</b></a></button>
+<br><br>
+<button type="button" class="btn btn-warning"><a href="{% url 'Sample_Paper_Class_12' %}" style="color: rgb(255, 255, 255);"><b>Class 12/CUET Objective</b></a></button>
+<br><br>
+<!-- <button type="button" class="btn btn-warning"><b><a href="{% url 'eBooks12Sub' %}" style="color: rgb(255, 255, 255);">Fundamental  & Technical Analysis</a></b></button> -->
+</center>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "KWMC/layout.html" %}
+{% block body %}
+<script>
+    // Update username position
+function updateUsernamePosition() {
+  var videoContainer = document.getElementById('videoContainer');
+  var usernameDisplay = document.getElementById('usernameDisplay');
+  
+  var videoRect = videoContainer.getBoundingClientRect();
+  var x = videoRect.left + 10; // Adjust as needed
+  var y = videoRect.top + 10; // Adjust as needed
+  
+  usernameDisplay.style.left = x + 'px';
+  usernameDisplay.style.top = y + 'px';
+}
+
+// Update position initially and on window resize
+updateUsernamePosition();
+window.addEventListener('resize', updateUsernamePosition);
+
+</script>
+<style>
+#videoContainer {
+    position: relative;
+  }
+  
+  .movingUsername {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: moveUsername 10s linear infinite alternate, moveUsernameVertical 5s linear infinite alternate;
+  }
+  
+  @keyframes moveUsername {
+    from { left: 0; }
+    to { left: calc(100% - 100px); }
+  }
+  
+  @keyframes moveUsernameVertical {
+    from { top: 0; }
+    to { top: calc(100% - 30px); }
+  }
+  
+</style>
+<center>
+<div id="videoContainer" style="position: relative;">
+    <video id="appVideo" controls controlsList="nodownload" oncontextmenu="return false" disablepictureinpicture controlsList="nodownload">
+        <source src="\media\100 Trade Challenge.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div id="usernameDisplay" class="movingUsername" style="padding:5px;background-color: white;;position: absolute; top: 10px; left: 10px;z-index:9999">{{user}}</div>
+  </div>
+
+<div style="padding-top:56%;position:relative;display: flex;">
+    <iframe src="https://player.vdocipher.com/v2/?otp=20160313versASE323Jgz2IicW1576MahC4ZT6bsIbUlyRMoX4BiBZNETepyoNVK&playbackInfo=eyJ2aWRlb0lkIjoiMTQxZmI5NzdkMDAzNDk2YWI0OTM2ZjJjMGZjMmU3NDMifQ==" style="border:0;max-width:100%;position:absolute;top:0;left:0;height:70%;width:80%;" allowFullScreen="true" allow="encrypted-media"></iframe>
+</div>
+</center>
+{% endblock %}

@@ -1,0 +1,267 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<script>
+    var status = "{{ Worki }}";
+    if (status === "True") {
+        console.log("True");
+    } else {
+        alert("This test is not visible");
+    }
+    console.log("baat", status);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var startTest_button = localStorage.getItem('startTest_button') === 'true';
+
+        var startTime;
+        var endTime;
+        var interval;
+
+        function startTest() {
+            // Make the test data visible
+            document.getElementById('Test_11').style.display = 'block';
+
+            const testDuration = {{ duration }} * 60; // Convert minutes to seconds
+            startTime = new Date().getTime();
+            endTime = startTime + (testDuration * 1000);
+
+            localStorage.setItem('startTest_button', 'true');
+
+            interval = setInterval(function () {
+                var timeRemaining = endTime - new Date().getTime();
+
+                const minutes = Math.floor(timeRemaining / (1000 * 60));
+                const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+                document.getElementById("timer").innerHTML = `${minutes}m ${seconds}s`;
+
+                if (timeRemaining < 0) {
+                    submitForm();
+                    clearInterval(interval);
+                    document.getElementById("timer").innerHTML = "Countdown expired";
+                }
+            }, 1000);
+        }
+
+        function submitForm() {
+            document.getElementById('your-form').submit();
+            // Clear the timer
+            clearInterval(interval);
+            document.getElementById("timer").innerHTML = "Submitting...";
+            // Remove the remaining time stored in local storage
+            localStorage.removeItem('startTest_button');
+        }
+
+        if (status === "True" && !startTest_button) {
+            document.getElementById('start-test-button').addEventListener('click', startTest);
+            // Add event listener for visibility change
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    // If tab is hidden, submit the form
+                    submitForm();
+                }
+            });
+        } else {
+            console.log("False123");
+            document.getElementById('Test_11').style.display = 'none';
+            document.getElementById('if_not_visible').style.display = 'block';
+        }
+    });
+</script>
+<!-- <script>
+    var status = "{{ Worki }}";
+    if (status === "True") {
+        console.log("True");
+    } else {
+        console.log("Testttt1a21212");
+    }
+    console.log("baat", status);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var startTest_button = localStorage.getItem('startTest_button') === 'true';
+
+        if (status === "True" && !startTest_button) {
+            document.addEventListener('visibilitychange', function () {
+                console.log("Hello", document.hidden);
+                if (document.hidden) {
+                    // The user switched to another tab
+                    // Automatically submit the test here
+                    submitForm();
+                }
+                window.addEventListener('beforeunload', function (e) {
+                    // Ask for confirmation before leaving the page
+                    e.preventDefault();
+                    e.returnValue = '';
+                    // You can add a confirmation message here
+                    // or automatically submit the test
+                    // depending on your requirements
+                });
+            });
+            var status1 = "{{ Status }}";
+            console.log(status1);
+
+            function submitForm() {
+                document.getElementById('your-form').submit();
+                // Clear the timer
+                clearInterval(interval);
+                // Remove the remaining time stored in local storage
+                localStorage.removeItem('targetDate');
+                // Reset startTest_button to true since the test has been submitted
+                localStorage.setItem('startTest_button', 'false');
+            }
+
+            const testDuration = {{ duration }} * 60; // Convert minutes to seconds
+            var interval;
+            var startTime = new Date().getTime();
+            var endTime = startTime + (testDuration * 1000);
+            var timeRemaining = endTime - new Date().getTime();
+
+            function startTest() {
+                // Make the test data visible
+                document.getElementById('Test_11').style.display = 'block';
+
+                interval = setInterval(function () {
+                    timeRemaining = endTime - new Date().getTime();
+
+                    const minutes = Math.floor(timeRemaining / (1000 * 60));
+                    const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+                    document.getElementById("timer").innerHTML = `${minutes}m ${seconds}s`;
+
+                    if (timeRemaining < 0) {
+                        submitForm();
+                        clearInterval(interval);
+                        document.getElementById("timer").innerHTML = "Countdown expired";
+                    }
+                }, 1000);
+            }
+
+            startTest();
+
+            // Button to start the test
+            document.getElementById('start-test-button').addEventListener('click', startTest);
+        } else {
+            console.log("False123");
+            document.getElementById('Test_11').style.display = 'none';
+            document.getElementById('if_not_visible').style.display = 'block';
+        }
+    });
+</script> -->
+<style>
+    .hidden-radio {
+     display: none !important;
+ }
+    .radio-container {
+         display: flex;
+         align-items: center;
+         margin-bottom: 10px;
+     }
+
+     .radio-container input[type="radio"] {
+         display: none;
+     }
+
+     .custom-radio {
+         display: inline-block;
+         width: 20px;
+         height: 20px;
+         border: 2px solid #ccc;
+         border-radius: 50%;
+         position: relative;
+         cursor: pointer;
+         margin-right: 10px;
+     }
+
+     .radio-container input[type="radio"]:checked + .custom-radio::after {
+         content: "";
+         display: block;
+         width: 60%;
+         height: 60%;
+         background-color: #336699;
+         border-radius: 50%;
+         position: absolute;
+         top: 50%;
+         left: 50%;
+         transform: translate(-50%, -50%);
+     }
+
+     @media screen and (max-width: 768px) {
+         .custom-radio {
+             width: 15px;
+             height: 15px;
+         }
+     }
+</style>
+<center>
+
+    <h1>Test</h1></center>
+
+{% if get_user.is_superuser %}
+SuperUser {{get_user}}
+{% for file_name in file_list %}
+{% if file_name in files_to_check %}
+<img src="/media/images/{{ file_name }}" alt="{{ file_name }}" width="100%">
+{% endif %}
+{% endfor %}
+{% else %}
+<div id="Test_11" style="display:none;">
+
+    <div style="width: 100%;display: flex;justify-content: flex-end;"><h6>Remaining Time:</h6><h2
+            id="timer"></h2></div>
+    <form id="your-form" action="{% url 'startTest' batch Test duration %}" method="post" style="height: auto;">
+        {% csrf_token %}
+        {% for file_name in file_list %}
+        {% if file_name in files_to_check %}
+        <div style="display: grid;justify-items: start">
+            <img src="/media/images/{{ file_name }}" alt="{{ file_name }}" width="100%">
+              <div style="display: flex;">
+              <h5 style="margin-right: 10px;color: #d17716;"> Options:  </h5>
+      
+              <label class="radio-container hidden-radio">
+                  <input type="radio" checked name="response{{forloop.counter}}"  hidden value="n">        <span class="custom-radio"></span>
+                  <h6>None</h6>
+              </label><br>
+              <label class="radio-container">
+                  <input type="radio"  name="response{{forloop.counter}}"  value="a">        <span class="custom-radio"></span>
+       <h6>a</h6>
+              </label><br>
+              <label class="radio-container">
+                  <input type="radio" name="response{{forloop.counter}}"  value="b">        <span class="custom-radio"></span>
+                  <h6>b</h6>
+              </label><br>
+              <label class="radio-container">
+                  <input type="radio" name="response{{forloop.counter}}"  value="c">        <span class="custom-radio"></span>
+                  <h6>c</h6>
+              </label><br>
+             
+              <label class="radio-container">
+                  <input type="radio" name="response{{forloop.counter}}"  value="d">        <span class="custom-radio"></span>
+                  <h6>d</h6>
+              </label><br>
+          </div>
+      </div>
+        {% endif %}
+        {% endfor %}
+        <button type="submit" class="btn btn-success" id="your-submit-button" style="margin: 20px;">Submit Test
+        </button>
+    </form>
+    {% endif %}
+</div>
+{% if not get_user.is_superuser %}
+{% if not Worki %}
+
+<div id="if_not_visible">
+    <h1>This test is not visible currently.</h1>
+</div>
+{% endif %}
+{% if Worki %}
+<center><button id="start-test-button" class="btn btn-primary" onclick="hideButton()">Start Test</button></center>
+{% endif %}
+{% endif %}
+<script>
+    function hideButton() {
+      var button = document.getElementById("start-test-button");
+      button.style.display = "none";
+    }
+    </script>
+{% endblock %}

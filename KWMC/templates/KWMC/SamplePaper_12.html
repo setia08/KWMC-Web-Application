@@ -1,0 +1,13 @@
+<!-- Class11_Sample_Paper -->
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+
+
+
+<div style="display: grid;justify-items: center;">
+{% for file_name in file_list %}
+    <h5><a href="{% url 'Class12_Sample_Paper' file_name %}" alt="{{ file_name }}">{{file_name}}</a></h5>   
+{% endfor %}
+</div>
+{% endblock %}

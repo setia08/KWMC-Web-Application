@@ -1,0 +1,14 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<div style="width: 90vw;display: grid;justify-content: center;">
+
+<center><h1>Class 12</h1></center>
+
+<div style="display: grid;justify-items: start;">
+{% for file_name in file_list %}
+    <h5><a href="{% url 'Class11_Chapters' file_name %}" alt="{{ file_name }}">{{file_name}}</a></h5>   
+{% endfor %}
+</div>
+{% endblock %}
+

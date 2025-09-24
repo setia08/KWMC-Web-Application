@@ -1,0 +1,42 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+<style>
+  a{
+    color: #ffffff;
+  }
+  a:hover{
+    color: #ffffff;
+  }
+</style>
+
+<center><div style="display: grid;justify-items: start;width: 480px;height: auto;">
+  
+
+{% for user in users %}
+{% if user.is_approved %}
+<div style="display: flex;">
+  <span style="color: rgb(0, 139, 28);"><b>{{user}}{{user.}}</b>: Approved   </span>
+  <div style="width: 240px;display: grid;justify-items: center;justify-content: start;">
+  <button type="button" class="btn btn-danger"  style="margin: 10px;"> <a href="{% url 'delete' user %}">Delete</a></button>
+</div></div>
+{% else %}
+<div style="display: flex; ">
+ <span style="color: red;"><b>{{user}}</b>: Not Approved   </span>
+ <div style="width: 240px;display: flex;justify-items: center;justify-content: flex-start">
+ <button type="button" class="btn btn-success" style="margin: 10px;"><a href="{% url 'approval' user %}">approval</a></button>
+ <button type="button" class="btn btn-danger"  style="margin: 10px;"><a href="{% url 'delete' user %}">Delete</a>
+ </button>
+</div></div>
+
+
+{% endif %}
+<br>
+{% empty %}
+
+ <h1> Currently,No Users.</h1>
+{% endfor %}
+</center>
+</div>
+{{message}}
+{% endblock %}

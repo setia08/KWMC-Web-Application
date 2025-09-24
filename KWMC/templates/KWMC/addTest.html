@@ -1,0 +1,25 @@
+{% extends "KWMC/layout.html" %}
+
+{% block body %}
+
+<h1>Working KWMC</h1>
+{% if user.is_superuser %}
+Number of questions 
+<form action="">
+    Question image
+    <input type="file" accept="image/png, image/jpeg"><br>
+    Correct option 
+    <select name="MCQ" id="">
+        <option value="a">a</option>
+        <option value="b">b</option>
+        <option value="c">c</option>
+        <option value="d">d</option>
+    </select><br>
+    <button type="submit">Submit</button>
+</form>
+{% else %}
+
+{% endif %}
+
+
+{% endblock %}
